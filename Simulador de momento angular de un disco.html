@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador de momento angular de un disco</title>
+<style>
+:root{--bg:#f2f6f9;--fg:#12202e;--mut:#566879;--ln:#cdd9e3;--cd:#e1eaf1;--a:#0b6e8f;--b:#7c3fc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1620;--fg:#e8eef4;--mut:#93a4b4;--ln:#26384a;--cd:#16232f;--a:#38bdf8;--b:#b794f4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1620;--fg:#e8eef4;--mut:#93a4b4;--ln:#26384a;--cd:#16232f;--a:#38bdf8;--b:#b794f4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font:600 22px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+h2{font:600 17px/1.3 Georgia,"Times New Roman",serif;margin:26px 0 6px}
+h3{font-size:15px;margin:16px 0 0}
+.s{color:var(--mut);margin:0 0 8px;font-size:13px}
+.box{border:1px solid var(--ln);border-radius:6px;padding:6px 12px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) 76px;align-items:center;gap:8px;margin:6px 0}
+.row output{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--a)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.k{border:1px solid var(--ln);border-radius:6px;padding:6px 10px}
+.k small{display:block;color:var(--mut);font-size:12px}
+.k b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid var(--ln);background:transparent;color:var(--fg)}
+#pl{background:var(--a);border-color:var(--a);color:var(--bg);font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+svg{display:block;width:100%;height:auto}
+.ax{stroke:var(--mut);fill:none}
+.tx{fill:var(--mut);font-size:11px}
+:root{--bg:#f4f2ff;--fg:#1c1840;--mut:#5d5a82;--ln:#d9d3fb;--cd:#fff;--a:#7c3aed;--b:#f97316;--I:#f59e0b;--al:#ec4899;--L:#8b5cf6;--w:#3b82f6;--th:#10b981}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120f2b;--fg:#f1efff;--mut:#a9a5d6;--ln:#2e2a5c;--cd:#1c1842;--a:#a78bfa;--b:#fb923c;--I:#fbbf24;--al:#f472b6;--L:#a78bfa;--w:#60a5fa;--th:#34d399}}
+:root[data-theme="dark"]{--bg:#120f2b;--fg:#f1efff;--mut:#a9a5d6;--ln:#2e2a5c;--cd:#1c1842;--a:#a78bfa;--b:#fb923c;--I:#fbbf24;--al:#f472b6;--L:#a78bfa;--w:#60a5fa;--th:#34d399}
+svg[hidden]{display:none}
+h1{color:var(--a);font-size:24px}h2{color:var(--a)}
+.box{background:var(--cd);border:0;border-radius:12px;box-shadow:0 2px 8px rgba(80,50,200,.12);padding:8px 14px}
+.row label{font-weight:600;border-left:4px solid var(--lc,var(--ln));padding-left:6px}
+label[for=M],label[for=R],label[for=Rf]{--lc:var(--I)}label[for=w0]{--lc:var(--w)}label[for=tau]{--lc:var(--al)}label[for=T],label[for=tt]{--lc:var(--a)}
+#M,#R,#Rf{accent-color:var(--I)}#w0{accent-color:var(--w)}#tau{accent-color:var(--al)}
+button{border-radius:999px;padding:8px 14px;background:var(--cd)}
+#pl{background:linear-gradient(135deg,#7c3aed,#ec4899);border:0;color:#fff}
+#rf{border-color:var(--b);color:var(--b)}
+.stage{background:radial-gradient(ellipse at 50% 25%,#5b4bdb,#1b1647 75%);border-radius:16px;margin:8px 0}
+.stage svg{max-width:420px;margin:0 auto}
+.k{background:var(--cd);border:0;border-left:5px solid var(--kc,var(--a));border-radius:8px;box-shadow:0 1px 4px rgba(80,50,200,.1)}
+#kp .k:nth-child(1),#cv .k:nth-child(1){--kc:var(--I)}#kp .k:nth-child(2){--kc:var(--al)}#kp .k:nth-child(3),#kp .k:nth-child(6){--kc:var(--L)}#kp .k:nth-child(4){--kc:var(--w)}#kp .k:nth-child(5),#cv .k:nth-child(2){--kc:var(--th)}
+#gr svg{background:var(--cd);border-radius:12px;box-shadow:0 1px 4px rgba(80,50,200,.1)}
+#gr svg:nth-of-type(1),#gr svg:nth-of-type(2){--a:var(--L)}#gr svg:nth-of-type(3){--a:var(--w)}#gr svg:nth-of-type(4){--a:var(--th)}
+#gr h3{border-left:5px solid var(--L);padding-left:8px}#gr h3:nth-of-type(3){border-color:var(--w)}#gr h3:nth-of-type(4){border-color:var(--th)}
+</style></head>
+<body><main>
+<h1>Simulador de momento angular de un disco</h1>
+<p class="s">Disco macizo y uniforme que gira alrededor de su eje central fijo. Modelo ideal, sin fricción.</p>
+<div class="box" id="ctl"></div>
+<div class="bar"><button id="pl">Reproducir</button><button id="rs">Reiniciar</button><button id="rf">Guardar referencia</button><button id="cr">Borrar referencia</button></div>
+<div class="row"><label for="tt">Tiempo t</label><input id="tt" type="range" min="0" max="1000" value="0"><output id="to"></output></div>
+<div class="stage"><svg id="sc" viewBox="0 0 300 240" role="img" aria-label="Disco que gira sobre un eje vertical fijo con base"><defs><radialGradient id="gd" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#0e7490"/></radialGradient><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#155e75"/><stop offset=".5" stop-color="#0891b2"/><stop offset="1" stop-color="#164e63"/></linearGradient><linearGradient id="gr1" x1="0" x2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#64748b"/></linearGradient></defs><ellipse cx="150" cy="226" rx="92" ry="9" fill="#000" opacity=".35"/><path d="M82 206L100 190H220L238 206Z" fill="#6366f1"/><rect x="82" y="206" width="156" height="20" rx="3" fill="#3730a3"/><rect x="144" y="100" width="12" height="96" fill="url(#gr1)"/><path id="side" fill="url(#gs)"/><g id="top"><circle r="1" fill="url(#gd)" stroke="#a5f3fc" stroke-width="1.5" vector-effect="non-scaling-stroke"/><g id="spin"><path d="M0 0L1 0A1 1 0 0 1 0 1Z" fill="#f59e0b" fill-opacity=".9"/><path d="M-1 0H1M0 -1V1" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" vector-effect="non-scaling-stroke"/><circle cx=".75" r=".06" fill="#fff"/></g></g><rect x="144" y="52" width="12" height="52" fill="url(#gr1)"/><ellipse cx="150" cy="52" rx="6" ry="2.5" fill="#e2e8f0"/></svg></div><svg hidden viewBox="0 0 200 200" role="img" aria-label="Disco que gira; la marca indica su posición angular" style="max-width:220px;margin:6px auto"><line x1="100" y1="100" x2="199" y2="100" stroke="var(--ln)" stroke-dasharray="3 3"/><circle id="dc" cx="100" cy="100" r="60" fill="var(--cd)" stroke="var(--mut)" stroke-width="2"/><g id="rot"><line id="dm" x1="100" y1="100" x2="160" y2="100" stroke="var(--a)" stroke-width="3"/><circle id="dd" cx="160" cy="100" r="5" fill="var(--a)"/></g><circle cx="100" cy="100" r="4" fill="var(--fg)"/></svg>
+<div class="g2" id="kp"></div>
+<h2>Gráficas</h2>
+<p class="s" id="lg"></p>
+<div id="gr"></div>
+<h2>Conservación del momento angular (Στ = 0)</h2>
+<p class="s">Compara dos configuraciones del mismo disco sin torque externo: parte de M, R y ω₀ de arriba y cambia el radio final. Si I disminuye, ω aumenta y L se mantiene.</p>
+<div class="row"><label for="Rf">R final</label><input id="Rf" type="range" min="0.1" max="1" step="0.05" value="0.25"><output id="oRf"></output></div>
+<div class="g2" id="cv"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),f2=x=>(Math.abs(x)<5e-3?0:x).toFixed(2),
+tk=x=>Math.abs(x)<5e-3?'0':Math.abs(x)>=100?x.toFixed(0):Math.abs(x)>=10?x.toFixed(1):x.toFixed(2);
+const P=[['M','Masa M','kg',0.5,10,0.1,2],['R','Radio R','m',0.1,1,0.05,0.5],['w0','ω₀','rad/s',-10,10,0.5,2],['tau','Torque Στ','N·m',-2,2,0.1,0.5],['T','Duración','s',1,20,1,10]];
+$('#ctl').innerHTML=P.map(p=>`<div class="row"><label for="${p[0]}">${p[1]}</label><input id="${p[0]}" type="range" min="${p[3]}" max="${p[4]}" step="${p[5]}" value="${p[6]}"><output id="o${p[0]}"></output></div>`).join('');
+const gp=()=>{const o={};P.forEach(p=>o[p[0]]=+$('#'+p[0]).value);return o};
+const calc=s=>{const I=.5*s.M*s.R*s.R,al=s.tau/I,pts=[];for(let i=0;i<=120;i++){const t=s.T*i/120,w=s.w0+al*t;pts.push({t,w,th:s.w0*t+.5*al*t*t,L:I*w})}return{I,al,pts,s}};
+const G=[['L vs ω','w','L','ω (rad/s)','L (kg·m²/s)'],['L vs t','t','L','t (s)','L (kg·m²/s)'],['ω vs t','t','w','t (s)','ω (rad/s)'],['θ vs t','t','th','t (s)','θ (rad)']];
+const sl=(i,A)=>[`Recta por el origen. Pendiente = I = ${f2(A.I)} kg·m²`,`Pendiente = Στ = ${f2(A.s.tau)} N·m`,`Pendiente = α = ${f2(A.al)} rad/s²`,A.al==0?'α = 0: recta de pendiente ω₀':`α = ${f2(A.al)} rad/s²: parábola`][i];
+function gsvg(i,A,B,c){
+const g=G[i],W=340,H=210,l=58,r=12,t=12,b=36,cs=B?[A,B]:[A];
+let wl=0,wh=0;cs.forEach(C=>C.pts.forEach(p=>{wl=Math.min(wl,p.w);wh=Math.max(wh,p.w)}));if(wh-wl<1e-9)wh=wl+1;
+const D=C=>i?C.pts:[{w:wl,L:C.I*wl},{w:wh,L:C.I*wh}],all=cs.flatMap(D);
+const ex=k=>{const a=all.map(p=>p[k]);let lo=Math.min(0,...a),hi=Math.max(0,...a);if(hi-lo<1e-9)hi=lo+1;return[lo,hi]};
+const[xl,xh]=ex(g[1]),[yl,yh]=ex(g[2]);
+const X=x=>l+(x-xl)/(xh-xl)*(W-l-r),Y=y=>H-b-(y-yl)/(yh-yl)*(H-b-t);
+const ph=C=>D(C).map((p,k)=>(k?'L':'M')+X(p[g[1]]).toFixed(1)+' '+Y(p[g[2]]).toFixed(1)).join('');
+const my=(H-b+t)/2;
+return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica ${g[0]}"><rect x="${l}" y="${t}" width="${W-l-r}" height="${H-b-t}" fill="none" stroke="var(--ln)"/><path class="ax" d="M${l} ${Y(0).toFixed(1)}H${W-r}M${X(0).toFixed(1)} ${t}V${H-b}"/>${B?`<path d="${ph(B)}" fill="none" stroke="var(--b)" stroke-width="2" stroke-dasharray="6 4"/>`:''}<path d="${ph(A)}" fill="none" stroke="var(--a)" stroke-width="2.5"/><circle cx="${X(c[g[1]]).toFixed(1)}" cy="${Y(c[g[2]]).toFixed(1)}" r="5" fill="var(--a)"/><text class="tx" x="${l}" y="${H-b+14}">${tk(xl)}</text><text class="tx" x="${W-r}" y="${H-b+14}" text-anchor="end">${tk(xh)}</text><text class="tx" x="${l-4}" y="${H-b}" text-anchor="end">${tk(yl)}</text><text class="tx" x="${l-4}" y="${t+9}" text-anchor="end">${tk(yh)}</text><text class="tx" x="${(l+W-r)/2}" y="${H-5}" text-anchor="middle">${g[3]}</text><text class="tx" transform="rotate(-90 11 ${my})" x="11" y="${my}" text-anchor="middle">${g[4]}</text></svg>`}
+function scene(R,M,th){const rx=36+84*R,ry=rx*.3,h=6+2.2*M;
+$('#top').setAttribute('transform','translate(150 100) scale('+rx+' '+ry+')');
+$('#spin').setAttribute('transform','rotate('+(-th*57.29578)+')');
+$('#side').setAttribute('d','M'+(150-rx)+' 100V'+(100+h)+'A'+rx+' '+ry+' 0 0 0 '+(150+rx)+' '+(100+h)+'V100Z')}
+let ref=null,fr=0,run=0,last=0;
+function draw(){
+const s=gp(),A=calc(s),t=fr*s.T,w=s.w0+A.al*t,th=s.w0*t+.5*A.al*t*t,L=A.I*w,c={t,w,th,L},rr=30+60*s.R;
+P.forEach(p=>$('#o'+p[0]).textContent=$('#'+p[0]).value+' '+p[2]);
+$('#to').textContent=f2(t)+' s';
+$('#dc').setAttribute('r',rr);$('#dm').setAttribute('x2',100+rr);$('#dd').setAttribute('cx',100+rr);
+$('#rot').setAttribute('transform','rotate('+th*57.29578+' 100 100)');scene(s.R,s.M,th);
+$('#kp').innerHTML=[['Momento de inercia I',f2(A.I)+' kg·m²'],['Aceleración angular α',f2(A.al)+' rad/s²'],['Momento angular inicial L₀',f2(A.I*s.w0)+' kg·m²/s'],['Velocidad angular ω(t)',f2(w)+' rad/s'],['Posición angular θ(t)',f2(th)+' rad'],['Momento angular L(t)',f2(L)+' kg·m²/s']].map(k=>`<div class="k"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+$('#lg').textContent=ref?`Continua: simulación actual. Punteada: referencia (M = ${ref.s.M} kg, R = ${ref.s.R} m, ω₀ = ${ref.s.w0} rad/s, Στ = ${ref.s.tau} N·m).`:'Usa Guardar referencia para comparar dos escenarios en las mismas gráficas.';
+$('#gr').innerHTML=G.map((g,i)=>`<h3>${g[0]}</h3><p class="s">${sl(i,A)}</p>${gsvg(i,A,ref,c)}`).join('');
+const Rf=+$('#Rf').value,If=.5*s.M*Rf*Rf,Li=A.I*s.w0,wf=Li/If;
+$('#oRf').textContent=Rf+' m';
+$('#cv').innerHTML=`<div class="k"><small>Estado inicial, R = ${s.R} m</small><b>I = ${f2(A.I)} kg·m²</b><b>ω = ${f2(s.w0)} rad/s</b><b>L = ${f2(Li)} kg·m²/s</b></div><div class="k"><small>Estado final, R = ${Rf} m</small><b>I = ${f2(If)} kg·m²</b><b>ω = ${f2(wf)} rad/s</b><b>L = ${f2(If*wf)} kg·m²/s</b></div>`}
+function loop(ts){if(!run)return;fr=Math.min(1,fr+Math.max(0,ts-last)/1000/gp().T);last=ts;$('#tt').value=fr*1000;draw();if(fr>=1){run=0;$('#pl').textContent='Reproducir'}else requestAnimationFrame(loop)}
+document.addEventListener('input',e=>{if(e.target.id=='tt')fr=e.target.value/1000;draw()});
+$('#pl').onclick=()=>{if(run){run=0;$('#pl').textContent='Reproducir';return}if(fr>=1)fr=0;run=1;last=performance.now();$('#pl').textContent='Pausar';requestAnimationFrame(loop)};
+$('#rs').onclick=()=>{run=0;fr=0;$('#tt').value=0;$('#pl').textContent='Reproducir';draw()};
+$('#rf').onclick=()=>{ref=calc(gp());draw()};
+$('#cr').onclick=()=>{ref=null;draw()};
+draw();
+</script></body></html>
